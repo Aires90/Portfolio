@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kshitiz Bhashkar — Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Kshitiz Bhashkar — Full Stack Developer specializing in Tailwind CSS, React, and Next.js. Building modern, performant web experiences." />
+  <meta name="keywords" content="Kshitiz Bhashkar, Full Stack Developer, React, Next.js, Tailwind CSS, Web Developer" />
+  <meta name="author" content="Kshitiz Bhashkar" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Kshitiz Bhashkar — Full Stack Developer" />
+  <meta property="og:description" content="Building modern, performant web experiences with React, Next.js & Tailwind CSS." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              50: '#fafafa',
+              100: '#f5f5f5',
+              200: '#e5e5e5',
+              300: '#d4d4d4',
+              400: '#a3a3a3',
+              500: '#737373',
+              600: '#525252',
+              700: '#404040',
+              800: '#262626',
+              900: '#171717',
+              950: '#0a0a0a',
+            },
+            accent: {
+              DEFAULT: '#8b5cf6',
+              light: '#a78bfa',
+              dark: '#7c3aed',
+              glow: 'rgba(139, 92, 246, 0.15)',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-surface-950 text-surface-100 font-sans antialiased overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════
+       LOADING SCREEN
+       ═══════════════════════════════════════════════════ -->
+  <div id="loader" class="fixed inset-0 z-[100] bg-surface-950 flex flex-col items-center justify-center">
+    <p class="font-mono text-sm text-surface-500 tracking-[0.3em] uppercase mb-8">Loading</p>
+    <div class="w-48 h-[2px] bg-surface-800 rounded-full overflow-hidden">
+      <div class="loader-bar h-full bg-accent rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       CUSTOM CURSOR
+       ═══════════════════════════════════════════════════ -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       PARTICLE CANVAS BACKGROUND
+       ═══════════════════════════════════════════════════ -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════
+       NAVIGATION — Glassmorphism fixed nav
+       ═══════════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="relative group">
+        <span class="font-mono text-lg font-semibold text-surface-100 tracking-tight">
+          K<span class="text-accent">.</span>B
+        </span>
+        <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link relative text-sm text-surface-400 hover:text-surface-100 transition-colors duration-300">About</a>
+        <a href="#skills" class="nav-link relative text-sm text-surface-400 hover:text-surface-100 transition-colors duration-300">Skills</a>
+        <a href="#projects" class="nav-link relative text-sm text-surface-400 hover:text-surface-100 transition-colors duration-300">Projects</a>
+        <a href="#contact" class="nav-link relative text-sm text-surface-400 hover:text-surface-100 transition-colors duration-300">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-toggle" class="md:hidden flex flex-col gap-[5px] p-2 group" aria-label="Toggle menu">
+        <span class="w-5 h-[1.5px] bg-surface-300 transition-all duration-300 origin-center group-[.open]:rotate-45 group-[.open]:translate-y-[6.5px]"></span>
+        <span class="w-5 h-[1.5px] bg-surface-300 transition-all duration-300 group-[.open]:opacity-0"></span>
+        <span class="w-5 h-[1.5px] bg-surface-300 transition-all duration-300 origin-center group-[.open]:-rotate-45 group-[.open]:-translate-y-[6.5px]"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+      <div class="glass px-6 py-6 mx-4 mb-4 rounded-xl flex flex-col gap-4">
+        <a href="#about" class="text-surface-400 hover:text-surface-100 transition-colors duration-300 text-sm">About</a>
+        <a href="#skills" class="text-surface-400 hover:text-surface-100 transition-colors duration-300 text-sm">Skills</a>
+        <a href="#projects" class="text-surface-400 hover:text-surface-100 transition-colors duration-300 text-sm">Projects</a>
+        <a href="#contact" class="text-surface-400 hover:text-surface-100 transition-colors duration-300 text-sm">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════
+       HERO SECTION — Asymmetric layout with typing effect
+       ═══════════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center px-6">
+    <div class="max-w-6xl w-full mx-auto grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+
+      <!-- Left: Text content -->
+      <div class="relative z-10">
+        <p class="font-mono text-sm text-accent tracking-[0.2em] uppercase mb-4 reveal">Hello, I'm</p>
+
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-6 reveal" style="transition-delay: 0.1s;">
+          Kshitiz<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-surface-100 via-surface-300 to-surface-500">Bhashkar</span>
+        </h1>
+
+        <div class="flex items-center gap-3 mb-8 reveal" style="transition-delay: 0.2s;">
+          <span class="w-8 h-[1px] bg-accent"></span>
+          <p class="font-mono text-base text-surface-400">
+            <span id="typed-text"></span><span class="typing-cursor"></span>
+          </p>
+        </div>
+
+        <p class="text-surface-500 text-base leading-relaxed max-w-md mb-10 reveal" style="transition-delay: 0.3s;">
+          Crafting modern, performant web experiences with clean code and thoughtful design. Turning ideas into pixel-perfect reality.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4 reveal" style="transition-delay: 0.4s;">
+          <a href="#projects" class="magnetic-btn group relative inline-flex items-center gap-2 px-7 py-3 bg-accent text-white text-sm font-medium rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+            <span class="relative z-10">View Projects</span>
+            <svg class="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <span class="absolute inset-0 bg-accent-dark scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+
+          <a href="#contact" class="magnetic-btn inline-flex items-center gap-2 px-7 py-3 border border-surface-700 text-surface-300 text-sm font-medium rounded-full transition-all duration-300 hover:border-accent hover:text-surface-100">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Decorative geometric element -->
+      <div class="hidden lg:flex items-center justify-center relative reveal-scale" style="transition-delay: 0.5s;">
+        <div class="relative w-80 h-80">
+          <!-- Rotating squares -->
+          <div class="absolute inset-0 border border-surface-800 rounded-3xl animate-[spin_25s_linear_infinite]"></div>
+          <div class="absolute inset-6 border border-surface-800/60 rounded-2xl animate-[spin_20s_linear_infinite_reverse]"></div>
+          <div class="absolute inset-12 border border-surface-800/40 rounded-xl animate-[spin_15s_linear_infinite]"></div>
+
+          <!-- Center glow -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-24 h-24 rounded-full bg-accent/5 blur-2xl float-slow"></div>
+          </div>
+
+          <!-- Accent dots -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-accent rounded-full float-medium"></div>
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-accent/60 rounded-full float-slow"></div>
+          <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-accent/40 rounded-full float-medium" style="animation-delay: 1s;"></div>
+          <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-accent/50 rounded-full float-slow" style="animation-delay: 2s;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal" style="transition-delay: 0.6s;">
+      <span class="text-[10px] font-mono text-surface-600 tracking-[0.3em] uppercase">Scroll</span>
+      <div class="w-[1px] h-8 bg-gradient-to-b from-surface-600 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       ABOUT SECTION — Split asymmetric layout
+       ═══════════════════════════════════════════════════ -->
+  <section id="about" class="relative py-32 px-6">
+    <div class="gradient-line max-w-6xl mx-auto mb-24"></div>
+
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-[0.4fr_1fr] gap-16 items-start">
+
+      <!-- Left: Section label -->
+      <div class="reveal-left">
+        <p class="font-mono text-xs text-accent tracking-[0.3em] uppercase mb-2">01</p>
+        <h2 class="text-3xl font-bold tracking-tight">About<br/>Me</h2>
+        <div class="w-8 h-[2px] bg-accent mt-4"></div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="reveal-right">
+        <p class="text-surface-400 text-lg leading-relaxed mb-6">
+          I'm a <span class="text-surface-100 font-medium">Full Stack Developer</span> based in India with a passion for building elegant, high-performance web applications. I specialize in the modern JavaScript ecosystem, working across the full stack to deliver seamless user experiences.
+        </p>
+        <p class="text-surface-500 leading-relaxed mb-8">
+          My approach combines clean architecture with meticulous attention to detail. I believe great software isn't just functional — it should feel intuitive, look beautiful, and perform flawlessly. When I'm not coding, I'm exploring new technologies and pushing the boundaries of what's possible on the web.
+        </p>
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 gap-6">
+          <div class="glass rounded-xl p-5 text-center reveal-scale" style="transition-delay: 0.1s;">
+            <p class="text-2xl font-bold text-surface-100 mb-1">10+</p>
+            <p class="text-xs font-mono text-surface-500 uppercase tracking-wider">Projects</p>
+          </div>
+          <div class="glass rounded-xl p-5 text-center reveal-scale" style="transition-delay: 0.2s;">
+            <p class="text-2xl font-bold text-surface-100 mb-1">2+</p>
+            <p class="text-xs font-mono text-surface-500 uppercase tracking-wider">Years Exp</p>
+          </div>
+          <div class="glass rounded-xl p-5 text-center reveal-scale" style="transition-delay: 0.3s;">
+            <p class="text-2xl font-bold text-surface-100 mb-1">5+</p>
+            <p class="text-xs font-mono text-surface-500 uppercase tracking-wider">Happy Clients</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       SKILLS SECTION — Animated rings + glassmorphism cards
+       ═══════════════════════════════════════════════════ -->
+  <section id="skills" class="relative py-32 px-6">
+    <div class="gradient-line max-w-6xl mx-auto mb-24"></div>
+
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="mb-16 reveal">
+        <p class="font-mono text-xs text-accent tracking-[0.3em] uppercase mb-2">02</p>
+        <h2 class="text-3xl font-bold tracking-tight">Skills &<br/>Expertise</h2>
+        <div class="w-8 h-[2px] bg-accent mt-4"></div>
+      </div>
+
+      <!-- Skills grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+
+        <!-- Skill Card: Tailwind CSS -->
+        <div class="glass rounded-2xl p-8 group hover:border-accent/20 transition-all duration-500 reveal-scale" style="--i: 0;">
+          <div class="flex items-center gap-5 mb-5">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <svg class="skill-ring w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262626" stroke-width="3"/>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#8b5cf6" stroke-width="3"
+                  stroke-dasharray="175.93"
+                  stroke-dashoffset="175.93"
+                  data-target="17.59"
+                  stroke-linecap="round"/>
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-xs font-mono font-semibold text-surface-300">90%</span>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-surface-100">Tailwind CSS</h3>
+              <p class="text-xs text-surface-500 font-mono">Utility-First CSS</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-500 leading-relaxed">Rapid UI development with custom design systems, responsive layouts, and pixel-perfect components.</p>
+        </div>
+
+        <!-- Skill Card: React -->
+        <div class="glass rounded-2xl p-8 group hover:border-accent/20 transition-all duration-500 reveal-scale" style="--i: 1;">
+          <div class="flex items-center gap-5 mb-5">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <svg class="skill-ring w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262626" stroke-width="3"/>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#8b5cf6" stroke-width="3"
+                  stroke-dasharray="175.93"
+                  stroke-dashoffset="175.93"
+                  data-target="26.39"
+                  stroke-linecap="round"/>
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-xs font-mono font-semibold text-surface-300">85%</span>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-surface-100">React</h3>
+              <p class="text-xs text-surface-500 font-mono">Component Library</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-500 leading-relaxed">Building dynamic, interactive UIs with hooks, context, state management, and reusable component architectures.</p>
+        </div>
+
+        <!-- Skill Card: Next.js -->
+        <div class="glass rounded-2xl p-8 group hover:border-accent/20 transition-all duration-500 reveal-scale" style="--i: 2;">
+          <div class="flex items-center gap-5 mb-5">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <svg class="skill-ring w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262626" stroke-width="3"/>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#8b5cf6" stroke-width="3"
+                  stroke-dasharray="175.93"
+                  stroke-dashoffset="175.93"
+                  data-target="35.19"
+                  stroke-linecap="round"/>
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-xs font-mono font-semibold text-surface-300">80%</span>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-surface-100">Next.js</h3>
+              <p class="text-xs text-surface-500 font-mono">React Framework</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-500 leading-relaxed">Server-side rendering, API routes, static generation, and full-stack Next.js applications with optimal performance.</p>
+        </div>
+
+        <!-- Skill Card: JavaScript -->
+        <div class="glass rounded-2xl p-8 group hover:border-accent/20 transition-all duration-500 reveal-scale" style="--i: 3;">
+          <div class="flex items-center gap-5 mb-5">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <svg class="skill-ring w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262626" stroke-width="3"/>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#8b5cf6" stroke-width="3"
+                  stroke-dasharray="175.93"
+                  stroke-dashoffset="175.93"
+                  data-target="21.99"
+                  stroke-linecap="round"/>
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-xs font-mono font-semibold text-surface-300">88%</span>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-surface-100">JavaScript</h3>
+              <p class="text-xs text-surface-500 font-mono">ES6+ / TypeScript</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-500 leading-relaxed">Modern JavaScript with async patterns, modules, DOM manipulation, and TypeScript for type-safe development.</p>
+        </div>
+
+        <!-- Skill Card: Node.js -->
+        <div class="glass rounded-2xl p-8 group hover:border-accent/20 transition-all duration-500 reveal-scale" style="--i: 4;">
+          <div class="flex items-center gap-5 mb-5">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <svg class="skill-ring w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262626" stroke-width="3"/>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#8b5cf6" stroke-width="3"
+                  stroke-dasharray="175.93"
+                  stroke-dashoffset="175.93"
+                  data-target="43.98"
+                  stroke-linecap="round"/>
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-xs font-mono font-semibold text-surface-300">75%</span>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-surface-100">Node.js</h3>
+              <p class="text-xs text-surface-500 font-mono">Backend Runtime</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-500 leading-relaxed">RESTful APIs, Express.js, authentication, database integration, and server-side architecture design.</p>
+        </div>
+
+        <!-- Skill Card: Git & DevOps -->
+        <div class="glass rounded-2xl p-8 group hover:border-accent/20 transition-all duration-500 reveal-scale" style="--i: 5;">
+          <div class="flex items-center gap-5 mb-5">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <svg class="skill-ring w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#262626" stroke-width="3"/>
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#8b5cf6" stroke-width="3"
+                  stroke-dasharray="175.93"
+                  stroke-dashoffset="175.93"
+                  data-target="52.78"
+                  stroke-linecap="round"/>
+              </svg>
+              <span class="absolute inset-0 flex items-center justify-center text-xs font-mono font-semibold text-surface-300">70%</span>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-surface-100">Git & DevOps</h3>
+              <p class="text-xs text-surface-500 font-mono">Version Control</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-500 leading-relaxed">Git workflows, CI/CD pipelines, deployment strategies, and collaborative development best practices.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       PROJECTS SECTION — 3D tilt cards with hover overlay
+       ═══════════════════════════════════════════════════ -->
+  <section id="projects" class="relative py-32 px-6">
+    <div class="gradient-line max-w-6xl mx-auto mb-24"></div>
+
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 gap-4">
+        <div class="reveal">
+          <p class="font-mono text-xs text-accent tracking-[0.3em] uppercase mb-2">03</p>
+          <h2 class="text-3xl font-bold tracking-tight">Selected<br/>Projects</h2>
+          <div class="w-8 h-[2px] bg-accent mt-4"></div>
+        </div>
+        <p class="text-surface-500 text-sm max-w-sm reveal-right">A curated selection of projects that showcase my approach to solving problems through code and design.</p>
+      </div>
+
+      <!-- Projects grid -->
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Project 1 -->
+        <div class="tilt-card glass rounded-2xl overflow-hidden group reveal-scale" style="transition-delay: 0.1s;">
+          <div class="relative h-52 bg-gradient-to-br from-accent/10 via-surface-900 to-surface-950 overflow-hidden">
+            <!-- Abstract pattern -->
+            <div class="absolute inset-0 opacity-20">
+              <div class="absolute top-8 left-8 w-32 h-32 border border-accent/30 rounded-full"></div>
+              <div class="absolute bottom-4 right-8 w-20 h-20 border border-surface-700 rounded-lg rotate-45"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
+            </div>
+            <!-- Hover overlay -->
+            <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+              <span class="font-mono text-xs text-accent tracking-widest uppercase">View Details</span>
+            </div>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded-full">Next.js</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Tailwind</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">MongoDB</span>
+            </div>
+            <h3 class="text-lg font-semibold text-surface-100 mb-2">E-Commerce Dashboard</h3>
+            <p class="text-sm text-surface-500 leading-relaxed mb-5">A full-featured admin dashboard for managing products, orders, and analytics with real-time data visualization.</p>
+            <div class="flex gap-4">
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Live Demo
+              </a>
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="tilt-card glass rounded-2xl overflow-hidden group reveal-scale" style="transition-delay: 0.2s;">
+          <div class="relative h-52 bg-gradient-to-br from-surface-800 via-surface-900 to-accent/5 overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+              <div class="absolute top-12 right-12 w-24 h-24 border border-surface-600 rounded-full"></div>
+              <div class="absolute bottom-8 left-12 w-16 h-16 border border-accent/20 rounded-lg"></div>
+              <div class="absolute top-6 left-6 w-8 h-8 bg-accent/10 rounded-full"></div>
+            </div>
+            <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+              <span class="font-mono text-xs text-accent tracking-widest uppercase">View Details</span>
+            </div>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded-full">React</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Node.js</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Socket.io</span>
+            </div>
+            <h3 class="text-lg font-semibold text-surface-100 mb-2">Real-Time Chat App</h3>
+            <p class="text-sm text-surface-500 leading-relaxed mb-5">A messaging platform with real-time communication, room management, typing indicators, and message encryption.</p>
+            <div class="flex gap-4">
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Live Demo
+              </a>
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="tilt-card glass rounded-2xl overflow-hidden group reveal-scale" style="transition-delay: 0.3s;">
+          <div class="relative h-52 bg-gradient-to-br from-accent/5 via-surface-950 to-surface-800 overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+              <div class="absolute bottom-6 right-10 w-28 h-28 border border-accent/20 rounded-full"></div>
+              <div class="absolute top-8 left-10 w-12 h-12 border border-surface-700 rotate-12 rounded-md"></div>
+              <div class="absolute top-1/3 right-1/4 w-6 h-6 bg-surface-700/50 rounded-full"></div>
+            </div>
+            <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+              <span class="font-mono text-xs text-accent tracking-widest uppercase">View Details</span>
+            </div>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded-full">Next.js</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Prisma</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Stripe</span>
+            </div>
+            <h3 class="text-lg font-semibold text-surface-100 mb-2">SaaS Landing Page</h3>
+            <p class="text-sm text-surface-500 leading-relaxed mb-5">A conversion-optimized landing page with Stripe integration, authentication flows, and subscription management.</p>
+            <div class="flex gap-4">
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Live Demo
+              </a>
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="tilt-card glass rounded-2xl overflow-hidden group reveal-scale" style="transition-delay: 0.4s;">
+          <div class="relative h-52 bg-gradient-to-br from-surface-900 via-accent/5 to-surface-900 overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+              <div class="absolute top-10 right-8 w-20 h-20 border border-surface-600 rounded-lg rotate-[30deg]"></div>
+              <div class="absolute bottom-10 left-10 w-24 h-24 border border-accent/30 rounded-full"></div>
+              <div class="absolute top-1/2 left-1/3 w-[60px] h-[1px] bg-accent/30 rotate-45"></div>
+            </div>
+            <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+              <span class="font-mono text-xs text-accent tracking-widest uppercase">View Details</span>
+            </div>
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded-full">React</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Tailwind</span>
+              <span class="text-[10px] font-mono text-surface-500 bg-surface-800 px-2 py-0.5 rounded-full">Firebase</span>
+            </div>
+            <h3 class="text-lg font-semibold text-surface-100 mb-2">Task Management App</h3>
+            <p class="text-sm text-surface-500 leading-relaxed mb-5">A collaborative project management tool with drag-and-drop boards, real-time sync, and team workspace features.</p>
+            <div class="flex gap-4">
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Live Demo
+              </a>
+              <a href="#" class="text-xs font-mono text-surface-400 hover:text-accent transition-colors duration-300 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                Source
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       CONTACT SECTION — Glassmorphism form
+       ═══════════════════════════════════════════════════ -->
+  <section id="contact" class="relative py-32 px-6">
+    <div class="gradient-line max-w-6xl mx-auto mb-24"></div>
+
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-[0.5fr_1fr] gap-16">
+
+      <!-- Left: Info -->
+      <div class="reveal-left">
+        <p class="font-mono text-xs text-accent tracking-[0.3em] uppercase mb-2">04</p>
+        <h2 class="text-3xl font-bold tracking-tight mb-4">Let's Work<br/>Together</h2>
+        <div class="w-8 h-[2px] bg-accent mb-8"></div>
+
+        <p class="text-surface-500 text-sm leading-relaxed mb-10">
+          Have a project in mind or want to collaborate? I'd love to hear from you. Drop me a message and I'll get back to you as soon as possible.
+        </p>
+
+        <!-- Social Links -->
+        <div class="flex flex-col gap-4">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="magnetic-btn group flex items-center gap-3 text-surface-400 hover:text-surface-100 transition-colors duration-300">
+            <div class="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:border-accent/30 transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <span class="text-sm font-mono">GitHub</span>
+          </a>
+
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="magnetic-btn group flex items-center gap-3 text-surface-400 hover:text-surface-100 transition-colors duration-300">
+            <div class="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:border-accent/30 transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <span class="text-sm font-mono">LinkedIn</span>
+          </a>
+
+          <a href="mailto:hello@kshitiz.dev" class="magnetic-btn group flex items-center gap-3 text-surface-400 hover:text-surface-100 transition-colors duration-300">
+            <div class="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:border-accent/30 transition-all duration-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="text-sm font-mono">hello@kshitiz.dev</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="reveal-right">
+        <form id="contact-form" class="glass rounded-2xl p-8 space-y-6">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="block text-xs font-mono text-surface-500 uppercase tracking-wider mb-2">Name</label>
+              <input type="text" id="name" name="name" required
+                class="form-input w-full bg-surface-900/50 border border-surface-800 rounded-lg px-4 py-3 text-sm text-surface-200 placeholder-surface-600 outline-none transition-all duration-300"
+                placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-mono text-surface-500 uppercase tracking-wider mb-2">Email</label>
+              <input type="email" id="email" name="email" required
+                class="form-input w-full bg-surface-900/50 border border-surface-800 rounded-lg px-4 py-3 text-sm text-surface-200 placeholder-surface-600 outline-none transition-all duration-300"
+                placeholder="your@email.com" />
+            </div>
+          </div>
+
+          <div>
+            <label for="subject" class="block text-xs font-mono text-surface-500 uppercase tracking-wider mb-2">Subject</label>
+            <input type="text" id="subject" name="subject"
+              class="form-input w-full bg-surface-900/50 border border-surface-800 rounded-lg px-4 py-3 text-sm text-surface-200 placeholder-surface-600 outline-none transition-all duration-300"
+              placeholder="Project inquiry" />
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-mono text-surface-500 uppercase tracking-wider mb-2">Message</label>
+            <textarea id="message" name="message" rows="5" required
+              class="form-input w-full bg-surface-900/50 border border-surface-800 rounded-lg px-4 py-3 text-sm text-surface-200 placeholder-surface-600 outline-none transition-all duration-300 resize-none"
+              placeholder="Tell me about your project..."></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn"
+            class="magnetic-btn group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-accent text-white text-sm font-medium rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+            <span class="relative z-10" id="btn-text">Send Message</span>
+            <svg class="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            <span class="absolute inset-0 bg-accent-dark scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+          </button>
+
+          <!-- Success message -->
+          <div id="form-success" class="hidden text-sm font-mono text-accent">
+            ✓ Message sent successfully! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════ -->
+  <footer class="relative z-10 py-8 px-6 border-t border-surface-900">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs font-mono text-surface-600">
+        © 2026 Kshitiz Bhashkar. Built with passion.
+      </p>
+      <p class="text-xs font-mono text-surface-700">
+        Designed & Developed by <span class="text-surface-500">K.B</span>
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       JAVASCRIPT — All interactions & animations
+       ═══════════════════════════════════════════════════ -->
+  <script src="script.js"></script>
+</body>
+</html>
